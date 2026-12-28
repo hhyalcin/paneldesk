@@ -1,0 +1,97 @@
+{
+  "name": "paneldesk",
+  "productName": "Paneldesk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "test": "node --test \"test/*.test.ts\"",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "node-pty": "1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "three": "0.188.0",
+    "typescript": "7.1.2"
+  },
+  "overrides": {
+    "tar": "8.2.1",
+    "app-builder-lib": {
+      "semver": "7.8.6",
+      "minimatch": "11.0.24"
+    },
+    "@electron/universal": {
+      "minimatch": "11.0.24"
+    }
+  },
+  "build": {
+    "appId": "io.github.hhyalcin.paneldesk",
+    "files": [
+      "dist/**",
+      "LICENSE",
+      "THIRD-PARTY-NOTICES.md",
+      "package.json",
+      "!node_modules/node-pty/{src,deps,scripts,third_party,typings,binding.gyp}",
+      "!node_modules/node-pty/**/*.{pdb,map,test.js}",
+      "!node_modules/node-addon-api/**"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "npmRebuild": false,
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/node-pty/**"
+    ],
+    "electronLanguages": [
+      "en-US",
+      "tr"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": false,
+      "resetAdHocDarwinSignature": true
+    },
+    "win": {
+      "target": "dir",
+      "files": [
+        "dist/**",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "package.json",
+        "!node_modules/node-pty/prebuilds/darwin-*/**"
+      ]
+    },
+    "mac": {
+      "target": "dir",
+      "files": [
+        "dist/**",
+        "LICENSE",
+        "THIRD-PARTY-NOTICES.md",
+        "package.json",
+        "!node_modules/node-pty/prebuilds/win32-*/**"
+      ]
+    }
+  },
+  "description": "Unofficial desktop dashboard for Claude Code sessions",
+  "license": "MIT",
+  "author": "hhy",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hhyalcin/paneldesk.git"
+  }
+}

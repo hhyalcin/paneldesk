@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+.env*
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+.DS_Store

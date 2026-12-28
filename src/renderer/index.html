@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Paneldesk</title>
+  <link rel="stylesheet" href="xterm.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <div class="top"><button id="show-office" type="button" title="Office" data-tr-title="Ofis" data-short="⌂" data-tr="Ofis">Office</button><button id="rail" type="button"></button></div>
+    <button id="next" type="button" hidden></button>
+    <nav id="list" aria-label="Sessions" data-tr-aria-label="Oturumlar"></nav>
+    <footer>
+      <button id="new" type="button" title="New session" data-tr-title="Yeni oturum" data-short="+" data-tr="Yeni oturum">New session</button>
+      <button id="new-pair" type="button" title="New pair" data-tr-title="Yeni ikili" data-short="++" data-tr="Yeni ikili">New pair</button>
+      <button id="new-shell" type="button" title="Plain terminal" data-tr-title="Düz terminal" data-short="&gt;_" data-tr="Düz terminal">Plain terminal</button>
+    </footer>
+  </aside>
+  <main>
+    <div id="office" role="group" aria-label="Virtual office" data-tr-aria-label="Sanal ofis"></div>
+    <div id="split" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Office width" data-tr-aria-label="Ofis genişliği"></div>
+    <section id="work">
+    <header id="head" hidden>
+      <canvas id="head-char" width="16" height="12" aria-hidden="true"></canvas>
+      <p id="head-say"></p>
+      <div class="where"><strong id="head-title"></strong><span id="head-path"></span></div>
+      <div class="tools">
+        <button id="look" type="button" title="Appearance" data-tr-title="Görünüm" aria-label="Appearance settings" data-tr-aria-label="Görünüm ayarları">Aa</button>
+        <button id="hide-office" type="button">◧</button>
+        <div id="head-actions"></div>
+      </div>
+    </header>
+    <p id="error" role="alert" hidden></p>
+    <div id="terms"></div>
+    <p id="empty" data-tr="Bir proje klasörü seçerek ilk Claude oturumunu aç.">Choose a project folder to open your first Claude session.</p>
+    </section>
+  </main>
+  <dialog id="recent" aria-labelledby="recent-title">
+    <form method="dialog">
+      <h2 id="recent-title" data-tr="Yeni oturum">New session</h2>
+      <div id="recent-list"></div>
+      <div class="row"><button value="cancel" data-tr="Vazgeç">Cancel</button><button id="other-folder" value="other" class="primary" data-tr="Başka klasör">Other folder</button></div>
+    </form>
+  </dialog>
+  <dialog id="pair" aria-labelledby="pair-title">
+    <form method="dialog">
+      <h2 id="pair-title" data-tr="Yeni ikili">New pair</h2>
+      <p data-tr="Fikir tarafı planı çıkarır, Uygulama tarafı işi yapar. İkisi de kotandan harcar.">The Idea side writes the plan, the Build side does the work. Both use your quota.</p>
+      <label><span data-tr="Fikir">Idea</span> <select id="idea"></select></label>
+      <label><span data-tr="Uygulama">Build</span> <select id="build"></select></label>
+      <div class="row"><button value="cancel" data-tr="Vazgeç">Cancel</button><button value="ok" class="primary" data-tr="Klasör seç">Choose folder</button></div>
+    </form>
+  </dialog>
+  <dialog id="look-box" aria-labelledby="look-title">
+    <form method="dialog">
+      <h2 id="look-title" data-tr="Görünüm">Appearance</h2>
+      <label><span data-tr="Tema">Theme</span> <select id="look-theme"></select></label>
+      <label><span data-tr="Yazı türü">Font</span> <select id="look-font"></select></label>
+      <div class="field"><span data-tr="Yazı boyutu">Font size</span><span><button id="look-minus" type="button" aria-label="Smaller text" data-tr-aria-label="Yazıyı küçült">−</button> <output id="look-size"></output> <button id="look-plus" type="button" aria-label="Larger text" data-tr-aria-label="Yazıyı büyüt">+</button></span></div>
+      <label><span data-tr="Satır aralığı">Line height</span> <select id="look-line"></select></label>
+      <label><span data-tr="İmleç">Cursor</span> <select id="look-cursor"></select></label>
+      <fieldset id="look-color"><legend data-tr="Bu projenin rengi">This project's color</legend></fieldset>
+      <div class="row"><button id="look-reset" type="button" data-tr="Varsayılana dön">Reset</button><button value="ok" class="primary" data-tr="Tamam">Done</button></div>
+    </form>
+  </dialog>
+  <script src="xterm.js"></script>
+  <script src="addon-fit.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
